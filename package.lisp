@@ -1,5 +1,5 @@
 (defpackage cl-sf2
-  (:use #:cl #:alexandria #:binstruct #:cliff)
+  (:use #:cl #:alexandria #:binstruct #:binstruct+ #:cliff)
   (:shadow #:read #:write)
   (:nicknames #:sf2)
   (:export #:read #:write))
@@ -114,9 +114,8 @@
   (%end 0 :type position)
   (nil (make-array 0 :element-type '(unsigned-byte 8)) :type (simple-array (unsigned-byte 8) ((- bytes (- %end %start))))))
 
-(defbinstruct (s16vec (:type (simple-array (signed-byte 16) (*))) (:conc-name nil) (:constructor progn)) (length)
-  (values (make-array 0 :element-type '(signed-byte 16))
-          :type (simple-array (signed-byte 16) (length))))
+(defbinalias (s16vec (:type (simple-array (signed-byte 16) (*)))) (length)
+  (simple-array (signed-byte 16) (length)))
 
 (defbinio (s16vec length) (simple-array (unsigned-byte 8) (*)))
 
