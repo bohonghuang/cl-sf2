@@ -10,7 +10,7 @@
 ;; Enum / bitfield types  ;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-(defbinenum (generator (:type (unsigned-byte 16))) ()
+(defbinenum (generator (unsigned-byte 16))
   (start-addrs-offset 0)
   (end-addrs-offset 1)
   (startloop-addrs-offset 2)
@@ -75,10 +75,10 @@
   (attenuation 61)
   (end-oper 62))
 
-(defbinenum (transform (:type (unsigned-byte 16))) ()
+(defbinenum (transform (unsigned-byte 16))
   (linear 0))
 
-(defbinenum (sample-link (:type (unsigned-byte 16))) ()
+(defbinenum (sample-link (unsigned-byte 16))
   (no-sample-link 0)
   (mono-sample 1)
   (right-sample 2)
