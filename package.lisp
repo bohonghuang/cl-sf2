@@ -178,7 +178,7 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 (defbinstruct phdr-rec ()
-  (name (make-array 20 :element-type 'base-char :initial-element #\Nul) :type (simple-base-string 20))
+  (name #.(coerce "" 'simple-base-string) :type (string-right-trim (simple-base-string 20)))
   (preset 0 :type (unsigned-byte 16))
   (bank 0 :type (unsigned-byte 16))
   (preset-bag-ndx 0 :type (unsigned-byte 16))
@@ -202,7 +202,7 @@
   (amount (make-gen-amount) :type gen-amount))
 
 (defbinstruct inst-rec ()
-  (name (make-array 20 :element-type 'base-char :initial-element #\Nul) :type (simple-base-string 20))
+  (name #.(coerce "" 'simple-base-string) :type (string-right-trim (simple-base-string 20)))
   (bag-ndx 0 :type (unsigned-byte 16)))
 
 (defbinstruct ibag-rec ()
@@ -221,7 +221,7 @@
   (amount (make-gen-amount) :type gen-amount))
 
 (defbinstruct shdr-rec ()
-  (name (make-array 20 :element-type 'base-char :initial-element #\Nul) :type (simple-base-string 20))
+  (name #.(coerce "" 'simple-base-string) :type (string-right-trim (simple-base-string 20)))
   (start 0 :type (unsigned-byte 32))
   (end 0 :type (unsigned-byte 32))
   (start-loop 0 :type (unsigned-byte 32))
